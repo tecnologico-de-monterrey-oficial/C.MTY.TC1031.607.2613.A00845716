@@ -17,9 +17,7 @@ aparece cada IP.
   y `output608-2.out` (de menor a mayor, opción 2), tal cual los piden las
   instrucciones.
 
-## Video
 
-Enlace al video: (pendiente)
 
 ## Cómo compilar y correr
 
