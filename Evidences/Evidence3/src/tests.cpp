@@ -3,7 +3,7 @@
 
 // Pruebas de la Parte A: Heap (Max y Min), Heap Sort y BST con contador.
 // Tiene su propio main, asi que se compila aparte del programa:
-//   g++ -std=c++20 -Wall -Wextra -Iinclude src/pruebas.cpp -o build/pruebas
+//   g++ -std=c++20 -Wall -Wextra -Iinclude src/tests.cpp -o build/tests
 
 #include "Heap.h"
 #include "HeapSort.h"
