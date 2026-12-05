@@ -1,2 +1,5 @@
 # Ejecutable compilado de GraphM_test.cpp: se genera al compilar y no se sube.
 GraphM_test
+
+# Ejecutable compilado del menu (main.cpp): tampoco se sube.
+main

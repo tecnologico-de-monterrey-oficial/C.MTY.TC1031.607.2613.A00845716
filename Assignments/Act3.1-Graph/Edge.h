@@ -1,11 +1,14 @@
-# pragma once
-#include <string>
+// Diego Contreras
+// A00845716
+#pragma once
 
-using namespace std;
-
+// Un arco (arista) del grafo: sale de source, llega a target y cuesta weight.
+// Con el template los vertices pueden ser de cualquier tipo (string, int, char...).
+template <typename T>
 struct Edge {
-    string source;
-    string target;
+    T source;
+    T target;
     int weight;
-    Edge() : source(""), target(""), weight(0) {};
+    Edge() : source(), target(), weight(0) {}
+    Edge(T source, T target, int weight) : source(source), target(target), weight(weight) {}
 };

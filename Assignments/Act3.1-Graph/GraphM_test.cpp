@@ -6,13 +6,13 @@ using namespace std;
 
 // Como GraphM es dirigido, para un grafo no dirigido
 // agregamos la arista en ambos sentidos
-void addUndirectedEdge(GraphM &graph, string a, string b, int weight) {
+void addUndirectedEdge(GraphM<string> &graph, string a, string b, int weight) {
     graph.addEdge(a, b, weight);
     graph.addEdge(b, a, weight);
 }
 
 int main() {
-    GraphM graph;
+    GraphM<string> graph;
 
     // Vertices
     graph.addVertex("Aeropuerto");
