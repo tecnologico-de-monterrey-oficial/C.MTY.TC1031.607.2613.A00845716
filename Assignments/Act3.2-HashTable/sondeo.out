@@ -1,0 +1,266 @@
+
+========== Paso 1: cargar Students.csv con m = 31 | Sondeo lineal ==========
+Se leyeron 28 matriculas en el orden del archivo.
+[0] VACIA
+[1] A00844410 (h=1)
+[2] A00843542 (h=1)
+[3] VACIA
+[4] A01385053 (h=4)
+[5] A01287373 (h=5)
+[6] A01724691 (h=6)
+[7] A01572201 (h=5)
+[8] A00845716 (h=5)
+[9] A00845219 (h=4)
+[10] A01287161 (h=10)
+[11] A01724225 (h=5)
+[12] A01199495 (h=12)
+[13] A00843802 (h=13)
+[14] A01287002 (h=6)
+[15] A00844083 (h=15)
+[16] A01648192 (h=15)
+[17] A01287044 (h=17)
+[18] A00846007 (h=17)
+[19] A00843645 (h=11)
+[20] A00843809 (h=20)
+[21] A00844802 (h=21)
+[22] A01771362 (h=22)
+[23] A00844803 (h=22)
+[24] A00845422 (h=21)
+[25] A00843937 (h=24)
+[26] A00839165 (h=26)
+[27] A01384921 (h=27)
+[28] A00844457 (h=17)
+[29] A01771338 (h=29)
+[30] VACIA
+Estadisticas (sondeo lineal):
+  n = 28, m = 31, factor de carga = 0.90
+  Casillas VACIAS: 3
+  Casillas BORRADAS: 0
+  Colisiones (matriculas fuera de su casilla h): 13
+  Bloque mas largo de casillas ocupadas/borradas: 26
+  Promedio de sondeos (busqueda exitosa): 79/28 = 2.82
+
+========== Paso 2: bajas | Sondeo lineal ==========
+Baja de A01287161: la casilla 10 queda BORRADA
+Baja de A01287044: la casilla 17 queda BORRADA
+Baja de A00844802: la casilla 21 queda BORRADA
+Tabla despues de las bajas:
+[0] VACIA
+[1] A00844410 (h=1)
+[2] A00843542 (h=1)
+[3] VACIA
+[4] A01385053 (h=4)
+[5] A01287373 (h=5)
+[6] A01724691 (h=6)
+[7] A01572201 (h=5)
+[8] A00845716 (h=5)
+[9] A00845219 (h=4)
+[10] BORRADA
+[11] A01724225 (h=5)
+[12] A01199495 (h=12)
+[13] A00843802 (h=13)
+[14] A01287002 (h=6)
+[15] A00844083 (h=15)
+[16] A01648192 (h=15)
+[17] BORRADA
+[18] A00846007 (h=17)
+[19] A00843645 (h=11)
+[20] A00843809 (h=20)
+[21] BORRADA
+[22] A01771362 (h=22)
+[23] A00844803 (h=22)
+[24] A00845422 (h=21)
+[25] A00843937 (h=24)
+[26] A00839165 (h=26)
+[27] A01384921 (h=27)
+[28] A00844457 (h=17)
+[29] A01771338 (h=29)
+[30] VACIA
+Las mismas bajas en la copia sin lapidas (se usa en el paso 3):
+  Baja de A01287161: la casilla 10 queda VACIA
+  Baja de A01287044: la casilla 17 queda VACIA
+  Baja de A00844802: la casilla 21 queda VACIA
+
+========== Paso 3: busquedas | Sondeo lineal ==========
+Con lapidas (normal):
+  Buscar A01724225: encontrada en la casilla 11 (h=5) (7 sondeos)
+  Buscar A00846007: encontrada en la casilla 18 (h=17) (2 sondeos)
+  Buscar A00844457: encontrada en la casilla 28 (h=17) (12 sondeos)
+  Buscar A00845422: encontrada en la casilla 24 (h=21) (4 sondeos)
+  Buscar A00843645: encontrada en la casilla 19 (h=11) (9 sondeos)
+  Buscar A01287161: no esta (21 sondeos)
+
+Modo sin lapidas: misma carga y mismas bajas, pero eliminar dejo las casillas VACIAS.
+[0] VACIA
+[1] A00844410 (h=1)
+[2] A00843542 (h=1)
+[3] VACIA
+[4] A01385053 (h=4)
+[5] A01287373 (h=5)
+[6] A01724691 (h=6)
+[7] A01572201 (h=5)
+[8] A00845716 (h=5)
+[9] A00845219 (h=4)
+[10] VACIA
+[11] A01724225 (h=5)
+[12] A01199495 (h=12)
+[13] A00843802 (h=13)
+[14] A01287002 (h=6)
+[15] A00844083 (h=15)
+[16] A01648192 (h=15)
+[17] VACIA
+[18] A00846007 (h=17)
+[19] A00843645 (h=11)
+[20] A00843809 (h=20)
+[21] VACIA
+[22] A01771362 (h=22)
+[23] A00844803 (h=22)
+[24] A00845422 (h=21)
+[25] A00843937 (h=24)
+[26] A00839165 (h=26)
+[27] A01384921 (h=27)
+[28] A00844457 (h=17)
+[29] A01771338 (h=29)
+[30] VACIA
+  Buscar A01724225: no esta (6 sondeos)  <- FALLA: si esta inscrita
+  Buscar A00846007: no esta (1 sondeos)  <- FALLA: si esta inscrita
+  Buscar A00844457: no esta (1 sondeos)  <- FALLA: si esta inscrita
+  Buscar A00845422: no esta (1 sondeos)  <- FALLA: si esta inscrita
+  Buscar A00843645: no esta (7 sondeos)  <- FALLA: si esta inscrita
+  Buscar A01287161: no esta (1 sondeos)
+Sin lapidas fallaron 5 de 5 busquedas de matriculas que si estan inscritas.
+
+========== Paso 4: altas | Sondeo lineal ==========
+Alta de A00846007: rechazada, ya estaba en la casilla 18 (h=17) (2 sondeos)
+Alta de A01700026: insertada en la casilla 17 (h=17), reutilizo una casilla BORRADA (14 sondeos)
+Alta de A01287161: insertada en la casilla 10 (h=10), reutilizo una casilla BORRADA (21 sondeos)
+Alta de A01700009: insertada en la casilla 0 (h=0) (1 sondeos)
+Tabla despues de las altas:
+[0] A01700009 (h=0)
+[1] A00844410 (h=1)
+[2] A00843542 (h=1)
+[3] VACIA
+[4] A01385053 (h=4)
+[5] A01287373 (h=5)
+[6] A01724691 (h=6)
+[7] A01572201 (h=5)
+[8] A00845716 (h=5)
+[9] A00845219 (h=4)
+[10] A01287161 (h=10)
+[11] A01724225 (h=5)
+[12] A01199495 (h=12)
+[13] A00843802 (h=13)
+[14] A01287002 (h=6)
+[15] A00844083 (h=15)
+[16] A01648192 (h=15)
+[17] A01700026 (h=17)
+[18] A00846007 (h=17)
+[19] A00843645 (h=11)
+[20] A00843809 (h=20)
+[21] BORRADA
+[22] A01771362 (h=22)
+[23] A00844803 (h=22)
+[24] A00845422 (h=21)
+[25] A00843937 (h=24)
+[26] A00839165 (h=26)
+[27] A01384921 (h=27)
+[28] A00844457 (h=17)
+[29] A01771338 (h=29)
+[30] VACIA
+
+========== Paso 5: estadisticas | Sondeo lineal ==========
+Estadisticas (sondeo lineal):
+  n = 28, m = 31, factor de carga = 0.90
+  Casillas VACIAS: 2
+  Casillas BORRADAS: 1
+  Colisiones (matriculas fuera de su casilla h): 13
+  Bloque mas largo de casillas ocupadas/borradas: 26
+  Promedio de sondeos (busqueda exitosa): 79/28 = 2.82
+Comparacion con el paso 1:
+  Paso 1: n = 28, promedio = 2.82
+  Ahora:  n = 28, promedio = 2.82
+
+========== Paso 6: rehash a m = 67 | Sondeo lineal ==========
+[0] A00844803 (h=0)
+[1] VACIA
+[2] VACIA
+[3] VACIA
+[4] A00843802 (h=4)
+[5] A00843937 (h=5)
+[6] VACIA
+[7] VACIA
+[8] VACIA
+[9] A00844410 (h=9)
+[10] VACIA
+[11] A00843809 (h=11)
+[12] A00843542 (h=12)
+[13] VACIA
+[14] A00845219 (h=14)
+[15] VACIA
+[16] A01771362 (h=16)
+[17] A00844083 (h=17)
+[18] A01700009 (h=18)
+[19] A00845422 (h=16)
+[20] VACIA
+[21] VACIA
+[22] VACIA
+[23] VACIA
+[24] A01287161 (h=24)
+[25] VACIA
+[26] VACIA
+[27] VACIA
+[28] VACIA
+[29] A01385053 (h=29)
+[30] VACIA
+[31] A01384921 (h=31)
+[32] VACIA
+[33] VACIA
+[34] VACIA
+[35] A01287373 (h=35)
+[36] A01700026 (h=35)
+[37] VACIA
+[38] VACIA
+[39] VACIA
+[40] VACIA
+[41] VACIA
+[42] A00845716 (h=42)
+[43] VACIA
+[44] A01724691 (h=44)
+[45] VACIA
+[46] A01572201 (h=46)
+[47] A01724225 (h=47)
+[48] A00843645 (h=48)
+[49] VACIA
+[50] VACIA
+[51] VACIA
+[52] VACIA
+[53] VACIA
+[54] VACIA
+[55] VACIA
+[56] A00844457 (h=56)
+[57] A00839165 (h=57)
+[58] VACIA
+[59] A01648192 (h=59)
+[60] A01771338 (h=59)
+[61] A01199495 (h=61)
+[62] VACIA
+[63] VACIA
+[64] VACIA
+[65] A00846007 (h=65)
+[66] A01287002 (h=66)
+Estadisticas (sondeo lineal):
+  n = 28, m = 67, factor de carga = 0.42
+  Casillas VACIAS: 39
+  Casillas BORRADAS: 0
+  Colisiones (matriculas fuera de su casilla h): 3
+  Bloque mas largo de casillas ocupadas/borradas: 4
+  Promedio de sondeos (busqueda exitosa): 33/28 = 1.18
+
+========== Comparacion de funciones hash (sin bajas) | Sondeo lineal ==========
+Funcion                         m    Vacias  Colisiones  Bloque mas largo  Promedio
+h(k) = numero mod m             31   3       13          26                2.82
+h(k) = numero mod m             67   39      3           4                 1.18
+Polinomial base 31 (con la A)   31   3       23          28                10.68
+Polinomial base 31 (con la A)   67   39      3           6                 1.11
+La mia: pares en base 17        31   3       12          24                1.79
+La mia: pares en base 17        67   39      2           5                 1.07

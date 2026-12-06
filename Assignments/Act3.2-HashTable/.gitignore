@@ -1,0 +1,6 @@
+# Ejecutable que se genera al compilar: no se sube.
+main
+
+# El .gitignore de la raiz ignora *.out, pero estos dos son parte de la entrega.
+!encadenamiento.out
+!sondeo.out
