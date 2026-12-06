@@ -3,17 +3,22 @@
 
 // Pruebas de la Parte A: normalizacion de nombres, tabla hash, grafo
 // (BFS y DFS) y Dijkstra, con un grafo chico hecho a mano cuyo resultado
-// se calculo en papel.
-// Tiene su propio main, asi que se compila aparte del programa:
+// se calculo en papel. Despues prueba el lector del CSV y corre el
+// experimento B.3 (polinomial contra primera letra).
+// Tiene su propio main, asi que se compila aparte del programa. Se corre
+// desde la carpeta Evidence4 (usa data/EuropeCities2026.csv):
 //   g++ -std=c++20 -Wall -Wextra -Iinclude src/tests.cpp src/normalizar.cpp
-//       src/TablaHash.cpp src/Grafo.cpp src/Dijkstra.cpp -o build/tests
+//       src/TablaHash.cpp src/Grafo.cpp src/Dijkstra.cpp src/lector.cpp -o build/tests
 
 #include "Dijkstra.h"
 #include "Grafo.h"
 #include "Heap.h"
 #include "TablaHash.h"
+#include "lector.h"
 #include "normalizar.h"
 
+#include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -303,11 +308,137 @@ static void pruebasDijkstra() {
     revisar(lanzo, "Dijkstra con un peso negativo lanza invalid_argument");
 }
 
+const string ARCHIVO = "data/EuropeCities2026.csv";
+
+static void pruebasLector() {
+    cout << endl << "Lector del CSV" << endl;
+    int minutos = -1;
+    revisar(leerTiempo("5:36", minutos) && minutos == 336, "5:36 son 336 minutos");
+    revisar(leerTiempo("25:30", minutos) && minutos == 1530, "las horas pueden pasar de 24");
+    revisar(!leerTiempo("1:75", minutos) && !leerTiempo("1:5", minutos) && !leerTiempo(":30", minutos) &&
+            !leerTiempo("10", minutos) && !leerTiempo("a:bc", minutos) && !leerTiempo("", minutos),
+            "tiempos invalidos: 1:75, 1:5, :30, 10, a:bc y vacio");
+    int km = -1;
+    revisar(leerDistancia("576", km) && km == 576, "576 km");
+    revisar(!leerDistancia("-170", km) && !leerDistancia("0", km) && !leerDistancia("12.5", km) &&
+            !leerDistancia("", km), "distancias invalidas: -170, 0, 12.5 y vacio");
+    revisar(separarCampos("Akureyri,Höfn,,,,").size() == 6 && separarCampos("Graz,Vienna,2:35,210").size() == 4,
+            "separar campos cuenta tambien los vacios");
+    revisar(separarCampos(" Santiago de Compostela , Madrid")[0] == "Santiago de Compostela",
+            "los campos quedan sin espacios en las orillas");
+    revisar(formatoTiempo(125) == "2:05" && formatoTiempo(1530) == "25:30" && formatoTiempo(0) == "0:00",
+            "formato h:mm");
+
+    Grafo grafo;
+    ResultadoCarga carga = cargarArchivo(ARCHIVO, grafo);
+    if (!carga.abrioArchivo) {
+        revisar(false, "abrir " + ARCHIVO + " (corre las pruebas desde la carpeta Evidence4)");
+        return;
+    }
+    vector<int> lineas;
+    for (const Descartado& malo : carga.descartados) {
+        lineas.push_back(malo.linea);
+    }
+    revisar(carga.renglonesLeidos == 237 && carga.rutas.size() == 230 && carga.descartados.size() == 7,
+            "archivo real: 237 renglones, 230 validos, 7 descartados");
+    revisar(lineas == vector<int>({44, 55, 68, 103, 118, 191, 236}),
+            "descarta las lineas 44, 55, 68, 103, 118, 191 y 236");
+    revisar(grafo.numCiudades() == 85 && grafo.getNumAristas() == 230, "85 ciudades y 230 conexiones");
+    revisar(grafo.buscarCiudad("Geneva") == -1 && grafo.buscarCiudad("Graz") == -1 &&
+            grafo.buscarCiudad("Vigo") == -1,
+            "Geneva, Graz y Vigo solo salen en renglones malos: no existen");
+    revisar(grafo.buscarCiudad("malaga") != -1 && grafo.buscarCiudad("OSTERSUND") != -1,
+            "malaga y OSTERSUND se encuentran");
+
+    // Variantes con acento y mayusculas: el lector compara nombres normalizados
+    const string prueba = "build/prueba_lector.csv";
+    ofstream archivo(prueba);
+    archivo << "City A,City B,Time by train,Distance by train,Time by car,Distance by car\n"
+            << "Málaga,Madrid,2:40,504,5:15,450\n"
+            << "MALAGA,madrid,9:00,999,9:00,999\n"
+            << "MADRID,Madrid,1:00,10,1:00,10\n"
+            << "Madrid,Málaga,2:40,504,,\n"
+            << "Madrid,Sevilla,2:35,474,2:55\n";
+    archivo.close();
+    Grafo chico;
+    ResultadoCarga variantes = cargarArchivo(prueba, chico);
+    revisar(variantes.rutas.size() == 2 && variantes.descartados.size() == 3,
+            "archivo con variantes: 2 validos y 3 descartados");
+    revisar(variantes.descartados.size() == 3 && variantes.descartados[0].linea == 3 &&
+            variantes.descartados[1].linea == 4 && variantes.descartados[2].linea == 6,
+            "MALAGA,madrid es repetida, MADRID,Madrid es la misma ciudad, el de 5 campos se descarta");
+    revisar(chico.numCiudades() == 2 && chico.nombre(chico.buscarCiudad("malaga")) == "Málaga",
+            "solo 2 ciudades y se queda el nombre de la primera vez");
+    const Arista* madridMalaga = chico.buscarArista(chico.buscarCiudad("madrid"), chico.buscarCiudad("malaga"));
+    revisar(madridMalaga != nullptr && madridMalaga->tren.existe && !madridMalaga->carro.existe,
+            "Madrid -> Málaga sin carro (los dos campos vacios) sigue siendo valida");
+}
+
+// Experimento B.3: la misma tabla con la misma regla de rehash, una vez con
+// la polinomial base 31 y otra con el codigo del primer caracter mod m.
+static void experimentoB3() {
+    cout << endl << "===== Experimento B.3: que tan importante es la funcion hash =====" << endl;
+    Grafo grafo;
+    if (!cargarArchivo(ARCHIVO, grafo).abrioArchivo) {
+        cout << "No se pudo abrir " << ARCHIVO << endl;
+        return;
+    }
+
+    // Las mismas claves, en el mismo orden en que se crearon las ciudades
+    TablaHash polinomial(hashPolinomial);
+    TablaHash primeraLetra(hashPrimeraLetra);
+    for (int v = 0; v < grafo.numCiudades(); v++) {
+        polinomial.insert(grafo.clave(v), v);
+        primeraLetra.insert(grafo.clave(v), v);
+    }
+
+    cout << grafo.numCiudades() << " ciudades, m inicial = 11, rehash al primer primo >= 2m cuando alfa > 0.75" << endl;
+    cout << left << setw(32) << "Funcion" << right << setw(9) << "m final" << setw(7) << "alfa"
+         << setw(9) << "vacias" << setw(17) << "lista mas larga" << setw(11) << "rehashes"
+         << setw(22) << "promedio exitosa" << endl;
+    TablaHash* tablas[2] = {&polinomial, &primeraLetra};
+    string nombres[2] = {"Polinomial base 31", "Codigo del primer caracter"};
+    for (int i = 0; i < 2; i++) {
+        cout << left << setw(32) << nombres[i] << right << setw(9) << tablas[i]->getM()
+             << setw(7) << fixed << setprecision(2) << tablas[i]->getAlfa()
+             << setw(9) << tablas[i]->casillasVacias() << setw(17) << tablas[i]->listaMasLarga()
+             << setw(11) << tablas[i]->getRehashes()
+             << setw(15) << setprecision(2) << tablas[i]->promedioBusquedaExitosa() << " comp." << endl;
+    }
+
+    // Por que: con la primera letra solo hay tantas casillas usadas como letras iniciales
+    int porLetra[256] = {0};
+    for (int v = 0; v < grafo.numCiudades(); v++) {
+        porLetra[(unsigned char)grafo.clave(v)[0]]++;
+    }
+    int letras = 0;
+    int masComun = 0;
+    for (int c = 0; c < 256; c++) {
+        if (porLetra[c] > 0) {
+            letras++;
+        }
+        if (porLetra[c] > porLetra[masComun]) {
+            masComun = c;
+        }
+    }
+    cout << "Con la primera letra solo se usan " << letras << " casillas (una por letra inicial);"
+         << " la lista mas larga es la de la '" << (char)masComun << "' con "
+         << porLetra[masComun] << " ciudades:" << endl << " ";
+    for (int v = 0; v < grafo.numCiudades(); v++) {
+        if ((unsigned char)grafo.clave(v)[0] == masComun) {
+            cout << " " << grafo.nombre(v);
+        }
+    }
+    cout << endl;
+}
+
 int main() {
     pruebasNormalizar();
     pruebasTablaHash();
     pruebasGrafo();
     pruebasDijkstra();
+    pruebasLector();
     cout << endl << pasadas << " pasadas, " << fallidas << " fallidas" << endl;
+    experimentoB3();
     return fallidas == 0 ? 0 : 1;
 }
