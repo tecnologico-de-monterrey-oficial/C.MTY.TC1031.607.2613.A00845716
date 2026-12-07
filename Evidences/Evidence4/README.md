@@ -522,5 +522,6 @@ texto y se pudiera probar antes de usarla. Lo usé solo en algunas partes:
 - `src/` tiene el código fuente (.cpp). `tests.cpp` tiene su propio `main`.
 - `data/` tiene `EuropeCities2026.csv` tal como se descargó.
 - `out/` guarda las salidas `output602-1.out` a `output602-4.out`.
+- `docs/` tiene la reflexión `ReflexEvidencia4.pdf` y el `.docx` del que sale.
 - `scripts/` tiene `run.sh` y `tests.sh`.
 - `build/` guarda los ejecutables compilados y no se sube al repositorio.
